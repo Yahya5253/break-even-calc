@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Break‑Even Calculator — Minimal Prototype</title>
   <style>
+    /* =========
+    CORE COLORS AND STYLES
+    ========= */
     :root {
       --link-blue: #3791db;
       --bg-light: #f8f9fa;
@@ -29,13 +32,7 @@
       --btn-bg-dark: #3a3a3a;
       --btn-hover-dark: #4a4a4a;
     }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
+    * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       background: var(--bg-light);
@@ -44,14 +41,15 @@
       padding: 16px;
       min-height: 100vh;
     }
-
     @media (prefers-color-scheme: dark) {
       body {
         background: var(--bg-dark);
         color: var(--text-dark-dark);
       }
     }
-
+    /* =========
+    LAYOUT
+    ========= */
     .main-wrapper {
       display: flex;
       flex-direction: column;
@@ -60,48 +58,42 @@
       max-width: 100%;
       margin: 0 auto;
     }
-
-    .container {
-      width: 100%;
-    }
-
+    .container { width: 100%; }
     .sidebar {
       width: 100%;
       display: flex;
       flex-direction: column;
       gap: 16px;
     }
-
-    header {
-      text-align: center;
-      margin-bottom: 24px;
+    /* --- STICKY LEFT COLUMN ON DESKTOP --- */
+    @media (min-width: 1024px) {
+      .main-wrapper { flex-direction: row; gap: 32px; max-width: 1200px; align-items: flex-start; }
+      .container {
+        flex: 1; max-width: 720px; position: sticky;
+        top: 32px; align-self: flex-start;
+      }
+      .sidebar { width: 320px; flex-shrink: 0; }
     }
-
+    /* =========
+    HEADER & TYPOGRAPHY
+    ========= */
+    header { text-align: center; margin-bottom: 24px; }
     h1 {
-      font-size: 1.5rem;
-      font-weight: 700;
-      margin-bottom: 8px;
+      font-size: 1.5rem; font-weight: 700; margin-bottom: 8px;
       color: var(--text-dark-light);
     }
-
     @media (prefers-color-scheme: dark) {
-      h1 {
-        color: var(--text-dark-dark);
-      }
+      h1 { color: var(--text-dark-dark); }
     }
-
     .subtitle {
-      font-size: 0.9rem;
-      color: var(--text-muted-light);
-      line-height: 1.5;
+      font-size: 0.9rem; color: var(--text-muted-light); line-height: 1.5;
     }
-
     @media (prefers-color-scheme: dark) {
-      .subtitle {
-        color: var(--text-muted-dark);
-      }
+      .subtitle { color: var(--text-muted-dark); }
     }
-
+    /* =========
+    CARD & PANELS
+    ========= */
     .card {
       background: var(--card-bg-light);
       border-radius: 12px;
@@ -109,565 +101,311 @@
       padding: 20px;
       border: 1px solid var(--border-light);
     }
-
     @media (prefers-color-scheme: dark) {
       .card {
-        background: var(--card-bg-dark);
-        box-shadow: var(--shadow-dark);
+        background: var(--card-bg-dark); box-shadow: var(--shadow-dark);
         border-color: var(--border-dark);
       }
     }
-
-    .form-group {
-      margin-bottom: 16px;
-    }
-
-    .form-group:last-child {
-      margin-bottom: 0;
-    }
-
+    .form-group { margin-bottom: 16px; }
+    .form-group:last-child { margin-bottom: 0; }
     label {
-      display: block;
-      font-size: 0.9rem;
-      font-weight: 600;
-      margin-bottom: 8px;
-      color: var(--text-dark-light);
+      display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 8px; color: var(--text-dark-light);
     }
-
     @media (prefers-color-scheme: dark) {
-      label {
-        color: var(--text-dark-dark);
-      }
+      label { color: var(--text-dark-dark); }
     }
-
     input[type="number"] {
-      width: 100%;
-      padding: 12px;
-      border: 2px solid var(--border-light);
-      border-radius: 8px;
-      font-size: 1rem;
-      outline: none;
-      background: var(--card-bg-light);
-      color: var(--text-dark-light);
+      width: 100%; padding: 12px;
+      border: 2px solid var(--border-light); border-radius: 8px;
+      font-size: 1rem; background: var(--card-bg-light); color: var(--text-dark-light);
       transition: border-color 0.2s ease;
     }
-
     @media (prefers-color-scheme: dark) {
       input[type="number"] {
-        border-color: var(--border-dark);
-        background: var(--bg-dark);
+        border-color: var(--border-dark); background: var(--bg-dark);
         color: var(--text-dark-dark);
       }
     }
-
     input[type="number"]:focus {
       border-color: var(--accent);
       box-shadow: 0 0 0 3px rgba(73, 80, 87, 0.1);
     }
-
     @media (prefers-color-scheme: dark) {
       input[type="number"]:focus {
         box-shadow: 0 0 0 3px rgba(169, 169, 169, 0.15);
       }
     }
-
     .helper-text {
-      font-size: 0.8rem;
-      color: var(--text-muted-light);
-      margin-top: 4px;
+      font-size: 0.8rem; color: var(--text-muted-light); margin-top: 4px;
     }
-
     @media (prefers-color-scheme: dark) {
-      .helper-text {
-        color: var(--text-muted-dark);
-      }
+      .helper-text { color: var(--text-muted-dark); }
     }
-
+    /* =========
+    BUTTONS
+    ========= */
     .button-group {
-      display: flex;
-      gap: 10px;
-      margin-top: 20px;
+      display: flex; gap: 10px; margin-top: 20px;
     }
-
     .calculate-btn {
-      flex: 1;
-      background: var(--accent);
-      color: white;
-      border: none;
-      border-radius: 10px;
-      padding: 14px 24px;
-      font-size: 1rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
+      flex: 1; background: var(--accent); color: white; border: none;
+      border-radius: 10px; padding: 14px 24px; font-size: 1rem; font-weight: 600;
+      cursor: pointer; transition: all 0.2s ease;
     }
-
-    .calculate-btn:active {
-      transform: scale(0.98);
-      background: var(--accent-hover);
-    }
-
+    .calculate-btn:active { transform: scale(0.98); background: var(--accent-hover); }
     .clear-btn {
-      background: var(--btn-bg-light);
-      color: var(--text-dark-light);
-      border: 1px solid var(--border-light);
-      border-radius: 10px;
-      padding: 14px 24px;
-      font-size: 1rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
+      background: var(--btn-bg-light); color: var(--text-dark-light);
+      border: 1px solid var(--border-light); border-radius: 10px;
+      padding: 14px 24px; font-size: 1rem; font-weight: 600;
+      cursor: pointer; transition: all 0.2s ease;
     }
-
     @media (prefers-color-scheme: dark) {
       .clear-btn {
-        background: var(--btn-bg-dark);
-        color: var(--text-dark-dark);
+        background: var(--btn-bg-dark); color: var(--text-dark-dark);
         border-color: var(--border-dark);
       }
     }
-
     .clear-btn:active {
-      transform: scale(0.98);
-      background: var(--btn-hover-light);
+      transform: scale(0.98); background: var(--btn-hover-light);
     }
-
     @media (prefers-color-scheme: dark) {
-      .clear-btn:active {
-        background: var(--btn-hover-dark);
-      }
+      .clear-btn:active { background: var(--btn-hover-dark); }
     }
-
+    /* =========
+    RESULTS AND EXPLANATION
+    ========= */
     .results {
-      margin-top: 24px;
-      padding-top: 24px;
-      border-top: 2px solid var(--border-light);
-      display: none;
+      margin-top: 24px; padding-top: 24px;
+      border-top: 2px solid var(--border-light); display: none;
     }
-
     @media (prefers-color-scheme: dark) {
-      .results {
-        border-top-color: var(--border-dark);
-      }
+      .results { border-top-color: var(--border-dark); }
     }
-
-    .results.show {
-      display: block;
-    }
-
+    .results.show { display: block; }
     .result-item {
-      margin-bottom: 16px;
-      padding: 14px;
-      background: var(--btn-bg-light);
-      border-radius: 8px;
-      border-left: 4px solid var(--accent);
+      margin-bottom: 16px; padding: 14px; background: var(--btn-bg-light);
+      border-radius: 8px; border-left: 4px solid var(--accent);
     }
-
     @media (prefers-color-scheme: dark) {
-      .result-item {
-        background: var(--btn-bg-dark);
-      }
+      .result-item { background: var(--btn-bg-dark); }
     }
-
     .result-label {
-      font-size: 0.85rem;
-      color: var(--text-muted-light);
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      margin-bottom: 6px;
+      font-size: 0.85rem; color: var(--text-muted-light); font-weight: 500;
+      text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px;
     }
-
     @media (prefers-color-scheme: dark) {
-      .result-label {
-        color: var(--text-muted-dark);
-      }
+      .result-label { color: var(--text-muted-dark); }
     }
-
     .result-value {
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: var(--text-dark-light);
+      font-size: 1.5rem; font-weight: 700; color: var(--text-dark-light);
     }
-
     @media (prefers-color-scheme: dark) {
-      .result-value {
-        color: var(--text-dark-dark);
-      }
+      .result-value { color: var(--text-dark-dark); }
     }
-
     .explanation {
-      margin-top: 20px;
-      padding: 16px;
-      background: var(--bg-light);
-      border-radius: 8px;
-      border: 1px solid var(--border-light);
-      font-size: 0.9rem;
-      line-height: 1.7;
-      color: var(--text-muted-light);
+      margin-top: 20px; padding: 16px; background: var(--bg-light);
+      border-radius: 8px; border: 1px solid var(--border-light);
+      font-size: 0.9rem; line-height: 1.7; color: var(--text-muted-light);
     }
-
     @media (prefers-color-scheme: dark) {
       .explanation {
-        background: var(--card-bg-dark);
-        border-color: var(--border-dark);
+        background: var(--card-bg-dark); border-color: var(--border-dark);
         color: var(--text-muted-dark);
       }
     }
-
-    .explanation strong {
-      color: var(--text-dark-light);
-      font-weight: 600;
-    }
-
+    .explanation strong { color: var(--text-dark-light); font-weight: 600; }
     @media (prefers-color-scheme: dark) {
-      .explanation strong {
-        color: var(--text-dark-dark);
-      }
+      .explanation strong { color: var(--text-dark-dark); }
     }
-
     .formula {
-      background: var(--card-bg-light);
-      padding: 16px;
-      border-radius: 8px;
-      margin-top: 16px;
-      border: 1px solid var(--border-light);
-      font-family: 'Courier New', monospace;
-      font-size: 0.85rem;
-      color: var(--text-dark-light);
-      overflow-x: auto;
+      background: var(--card-bg-light); padding: 16px; border-radius: 8px; margin-top: 16px;
+      border: 1px solid var(--border-light); font-family: 'Courier New', monospace;
+      font-size: 0.85rem; color: var(--text-dark-light); overflow-x: auto;
     }
-
     @media (prefers-color-scheme: dark) {
       .formula {
-        background: var(--bg-dark);
-        border-color: var(--border-dark);
-        color: var(--text-dark-dark);
+        background: var(--bg-dark); border-color: var(--border-dark); color: var(--text-dark-dark);
       }
     }
-
-    /* Chart styles */
+    /* =========
+    RESPONSIVE CHART WRAPPER
+    ========= */
     .chart-wrapper {
-      margin-top: 24px;
-      padding: 16px;
-      border-radius: 8px;
-      border: 1px solid var(--border-light);
+      margin-top: 24px; padding: 16px;
+      border-radius: 8px; border: 1px solid var(--border-light);
       background: var(--card-bg-light);
+      width: 100%;
+      box-sizing: border-box;
     }
-
     @media (prefers-color-scheme: dark) {
-      .chart-wrapper {
-        background: var(--card-bg-dark);
-        border-color: var(--border-dark);
-      }
+      .chart-wrapper { background: var(--card-bg-dark); border-color: var(--border-dark); }
     }
-
     .chart-title {
-      font-size: 0.9rem;
-      font-weight: 600;
-      margin-bottom: 12px;
+      font-size: 0.9rem; font-weight: 600; margin-bottom: 12px;
       color: var(--text-dark-light);
     }
-
     @media (prefers-color-scheme: dark) {
-      .chart-title {
-        color: var(--text-dark-dark);
-      }
+      .chart-title { color: var(--text-dark-dark); }
     }
-
     .chart-note {
-      font-size: 0.8rem;
-      color: var(--text-muted-light);
-      margin-top: 8px;
+      font-size: 0.8rem; color: var(--text-muted-light); margin-top: 8px;
     }
-
     @media (prefers-color-scheme: dark) {
-      .chart-note {
-        color: var(--text-muted-dark);
-      }
+      .chart-note { color: var(--text-muted-dark); }
     }
-
+    /* RESPONSIVE: chart-container ensures canvas scales with device */
+    .chart-container {
+      width: 100%; max-width: 400px; margin: 0 auto;
+    }
+    canvas {
+      width: 100% !important;
+      max-width: 100%;
+      height: 200px !important;
+      display: block;
+    }
+    /* =========
+    SIDEBAR INFO PANELS (RIGHT PANEL CONTENT)
+    ========= */
     .info-panel {
-      background: var(--card-bg-light);
-      border-radius: 12px;
-      box-shadow: var(--shadow-light);
-      padding: 20px;
-      border: 1px solid var(--border-light);
+      background: var(--card-bg-light); border-radius: 12px;
+      box-shadow: var(--shadow-light); padding: 20px; border: 1px solid var(--border-light);
     }
-
     @media (prefers-color-scheme: dark) {
-      .info-panel {
-        background: var(--card-bg-dark);
-        box-shadow: var(--shadow-dark);
-        border-color: var(--border-dark);
-      }
+      .info-panel { background: var(--card-bg-dark); box-shadow: var(--shadow-dark); border-color: var(--border-dark); }
     }
-
     .info-panel h3 {
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 14px;
-      color: var(--text-dark-light);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
+      font-size: 0.85rem; font-weight: 600; margin-bottom: 14px;
+      color: var(--text-dark-light); text-transform: uppercase; letter-spacing: 0.5px;
     }
-
     @media (prefers-color-scheme: dark) {
-      .info-panel h3 {
-        color: var(--text-dark-dark);
-      }
+      .info-panel h3 { color: var(--text-dark-dark); }
     }
-
     .info-panel p {
-      font-size: 0.9rem;
-      color: var(--text-muted-light);
-      line-height: 1.7;
-      margin-bottom: 12px;
+      font-size: 0.9rem; color: var(--text-muted-light); line-height: 1.7; margin-bottom: 12px;
     }
-
     @media (prefers-color-scheme: dark) {
-      .info-panel p {
-        color: var(--text-muted-dark);
-      }
+      .info-panel p { color: var(--text-muted-dark); }
     }
-
-    .info-panel p:last-child {
-      margin-bottom: 0;
-    }
-
+    .info-panel p:last-child { margin-bottom: 0; }
     .sidebar-footer a {
-      color: var(--link-blue);
-      text-decoration: none;
-      font-weight: 500;
-      transition: color 0.2s;
+      color: var(--link-blue); text-decoration: none; font-weight: 500; transition: color 0.2s;
     }
-
-    .sidebar-footer a:hover {
-      color: #2b5c91;
-      text-decoration: underline;
-    }
-
+    .sidebar-footer a:hover { color: #2b5c91; text-decoration: underline; }
+    /* =========
+    TOAST (BOTTOM POPUP)
+    ========= */
     .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: var(--text-dark-light);
-      color: white;
-      padding: 12px 20px;
-      border-radius: 10px;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
-      opacity: 0;
-      transition: all 0.3s ease;
-      pointer-events: none;
-      z-index: 1000;
-      font-weight: 500;
-      font-size: 0.9rem;
-      max-width: 90%;
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: var(--text-dark-light); color: white; padding: 12px 20px; border-radius: 10px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2); opacity: 0; transition: all 0.3s ease;
+      pointer-events: none; z-index: 1000; font-weight: 500; font-size: 0.9rem; max-width: 90%;
       text-align: center;
     }
-
     @media (prefers-color-scheme: dark) {
       .toast {
-        background: var(--card-bg-dark);
-        border: 1px solid var(--border-dark);
+        background: var(--card-bg-dark); border: 1px solid var(--border-dark);
       }
     }
-
     .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    @media (min-width: 768px) {
-      body {
-        padding: 24px;
-      }
-
-      .main-wrapper {
-        gap: 24px;
-      }
-
-      h1 {
-        font-size: 1.75rem;
-      }
-
-      .subtitle {
-        font-size: 0.95rem;
-      }
-
-      .card {
-        padding: 24px;
-      }
-
-      .button-group {
-        gap: 12px;
-      }
-
-      .calculate-btn, .clear-btn {
-        padding: 14px 32px;
-      }
-
-      .info-panel {
-        padding: 24px;
-      }
-    }
-
-    @media (min-width: 1024px) {
-      body {
-        padding: 32px;
-        display: flex;
-        align-items: flex-start;
-        justify-content: center;
-      }
-
-      .main-wrapper {
-        flex-direction: row;
-        gap: 32px;
-        max-width: 1200px;
-        align-items: flex-start;
-      }
-
-      /* LEFT SIDE STICKY ON DESKTOP */
-      .container {
-        flex: 1;
-        max-width: 720px;
-        position: sticky;
-        top: 32px;
-        align-self: flex-start;
-      }
-
-      .sidebar {
-        width: 320px;
-        flex-shrink: 0;
-      }
-
-      .toast {
-        bottom: 32px;
-      }
-
-      .calculate-btn:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 6px 16px rgba(73, 80, 87, 0.3);
-      }
-
-      .calculate-btn:active {
-        transform: translateY(0);
-      }
-
-      .clear-btn:hover {
-        background: var(--btn-hover-light);
-        transform: translateY(-2px);
-      }
-
-      @media (prefers-color-scheme: dark) {
-        .clear-btn:hover {
-          background: var(--btn-hover-dark);
-        }
-      }
-
-      .clear-btn:active {
-        transform: translateY(0);
-      }
-    }
-
-    @media (min-width: 1280px) {
-      .sidebar {
-        width: 360px;
-      }
+      opacity: 1; transform: translateX(-50%) translateY(0);
     }
   </style>
 </head>
 <body>
   <div class="main-wrapper">
+    <!-- MAIN LEFT COLUMN -->
     <div class="container">
       <header>
         <h1>Break‑Even Calculator</h1>
-        <p class="subtitle">Find the break‑even point to understand when your business becomes profitable</p>
+        <p class="subtitle">
+          Find the break‑even point to understand when your business becomes profitable
+        </p>
       </header>
-
       <div class="card">
         <form id="breakEvenForm">
+          <!-- Input: Fixed Costs -->
           <div class="form-group">
             <label for="fixedCosts">Fixed Costs (₹)</label>
-            <input 
-              type="number" 
-              id="fixedCosts" 
-              placeholder="e.g., 50000" 
-              min="0" 
+            <input
+              type="number"
+              id="fixedCosts"
+              placeholder="e.g., 50000"
+              min="0"
               step="0.01"
               required
             >
-            <div class="helper-text">Rent, salary, insurance, utilities — costs that don't change</div>
+            <div class="helper-text">
+              Rent, salary, insurance, utilities — costs that don't change
+            </div>
           </div>
-
+          <!-- Input: Variable Costs -->
           <div class="form-group">
             <label for="variableCost">Variable Cost per Unit (₹)</label>
-            <input 
-              type="number" 
-              id="variableCost" 
-              placeholder="e.g., 50" 
-              min="0" 
+            <input
+              type="number"
+              id="variableCost"
+              placeholder="e.g., 50"
+              min="0"
               step="0.01"
               required
             >
-            <div class="helper-text">Cost to make or buy one unit (materials, packaging, etc.)</div>
+            <div class="helper-text">
+              Cost to make or buy one unit (materials, packaging, etc.)
+            </div>
           </div>
-
+          <!-- Input: Selling Price -->
           <div class="form-group">
             <label for="sellingPrice">Selling Price per Unit (₹)</label>
-            <input 
-              type="number" 
-              id="sellingPrice" 
-              placeholder="e.g., 150" 
-              min="0" 
+            <input
+              type="number"
+              id="sellingPrice"
+              placeholder="e.g., 150"
+              min="0"
               step="0.01"
               required
             >
-            <div class="helper-text">Price at which you sell one unit to the customer</div>
+            <div class="helper-text">
+              Price at which you sell one unit to the customer
+            </div>
           </div>
-
+          <!-- Calculate and Clear Buttons -->
           <div class="button-group">
             <button type="button" class="calculate-btn" id="calculateBtn">Calculate Break‑Even</button>
             <button type="button" class="clear-btn" id="clearBtn">Clear</button>
           </div>
         </form>
-
+        <!-- Results Panel -->
         <div class="results" id="results">
           <div class="result-item">
             <div class="result-label">Break‑Even Units</div>
             <div class="result-value" id="breakEvenUnits">—</div>
           </div>
-
           <div class="result-item">
             <div class="result-label">Break‑Even Revenue</div>
             <div class="result-value" id="breakEvenRevenue">—</div>
           </div>
-
           <div class="result-item">
             <div class="result-label">Contribution Margin per Unit</div>
             <div class="result-value" id="contributionMargin">—</div>
           </div>
-
           <div class="explanation">
             <strong>What does this mean?</strong>
             <p id="explanationText"></p>
           </div>
-
           <div class="formula">
             Break‑Even = Fixed Costs ÷ (Selling Price − Variable Cost)<br>
             <span id="formulaDetail"></span>
           </div>
-
+          <!-- Responsive Chart Section -->
           <div class="chart-wrapper">
             <div class="chart-title">Break‑Even Visual (₹)</div>
-            <canvas 
-              id="breakEvenChart" 
-              width="600" 
-              height="260" 
-              aria-label="Bar chart showing fixed costs, variable costs, and revenue at break-even" 
-              role="img"
-            ></canvas>
+            <div class="chart-container">
+              <canvas
+                id="breakEvenChart"
+                aria-label="Bar chart showing fixed costs, variable costs, and revenue at break-even"
+                role="img"></canvas>
+            </div>
             <div class="chart-note">
               Bars show how fixed costs, total variable costs at break‑even, and revenue at break‑even compare.
             </div>
@@ -675,12 +413,13 @@
         </div>
       </div>
     </div>
-
+    <!-- RIGHT PANEL: INFO SIDEBAR -->
     <aside class="sidebar">
       <div class="info-panel">
         <h3>About Break‑Even</h3>
         <p>
-          <strong>Break‑even point</strong> is when your total revenue equals your total costs. At this point, you're neither making a profit nor a loss.
+          <strong>Break‑even point</strong> is when your total revenue equals your total costs.<br>
+          At this point, you're neither making a profit nor a loss.
         </p>
         <p>
           Understanding your break‑even helps you set realistic sales targets and understand how many units you must sell to stay in business.
@@ -689,23 +428,13 @@
           Once you sell more than the break‑even quantity, every unit becomes profit!
         </p>
       </div>
-
       <div class="info-panel">
         <h3>How to Use</h3>
-        <p>
-          1. Add your monthly fixed costs (rent, salary, utilities, etc.)
-        </p>
-        <p>
-          2. Add your variable cost per unit (materials, packaging, etc.)
-        </p>
-        <p>
-          3. Enter your selling price per unit
-        </p>
-        <p>
-          4. Click "Calculate" to see your break‑even point
-        </p>
+        <p>1. Add your monthly fixed costs (rent, salary, utilities, etc.)</p>
+        <p>2. Add your variable cost per unit (materials, packaging, etc.)</p>
+        <p>3. Enter your selling price per unit</p>
+        <p>4. Click "Calculate" to see your break‑even point</p>
       </div>
-
       <div class="info-panel">
         <h3>Example</h3>
         <p>
@@ -718,7 +447,6 @@
           Revenue at break‑even: ₹75,000
         </p>
       </div>
-
       <div class="info-panel sidebar-footer">
         <h3>About</h3>
         <p>
@@ -734,44 +462,78 @@
       </div>
     </aside>
   </div>
-
   <div id="toast" class="toast" role="alert" aria-live="polite"></div>
-
   <script>
-    // DOM elements
+    // =========
+    // STATE/DOM ELEMENTS
+    // =========
+    // Form input fields
     const form = document.getElementById('breakEvenForm');
     const fixedCostsInput = document.getElementById('fixedCosts');
     const variableCostInput = document.getElementById('variableCost');
     const sellingPriceInput = document.getElementById('sellingPrice');
+    // Buttons
     const calculateBtn = document.getElementById('calculateBtn');
     const clearBtn = document.getElementById('clearBtn');
+    // Output/result panels
     const resultsDiv = document.getElementById('results');
     const breakEvenUnitsDiv = document.getElementById('breakEvenUnits');
     const breakEvenRevenueDiv = document.getElementById('breakEvenRevenue');
     const contributionMarginDiv = document.getElementById('contributionMargin');
     const explanationText = document.getElementById('explanationText');
     const formulaDetail = document.getElementById('formulaDetail');
+    // Toast notification
     const toast = document.getElementById('toast');
+    // Chart Canvas
     const chartCanvas = document.getElementById('breakEvenChart');
-
+    // Chart context
     let chartCtx = null;
 
-    if (chartCanvas && chartCanvas.getContext) {
+    // =========
+    // RESPONSIVE CHART SETUP
+    // =========
+    // This ensures the canvas always matches its parent width
+    function resizeCanvas() {
+      // Find the visible width of the container
+      const chartContainer = chartCanvas.parentElement;
+      // devicePixelRatio ensures sharpness on retina screens
+      const containerWidth = chartContainer.offsetWidth;
+      const dpr = window.devicePixelRatio || 1;
+      chartCanvas.width = containerWidth * dpr;
+      chartCanvas.height = 200 * dpr;
+      chartCanvas.style.width = containerWidth + 'px';
+      chartCanvas.style.height = '200px';
       chartCtx = chartCanvas.getContext('2d');
+      if (lastChartData) {
+        // Redraw chart using previous values after resize
+        drawChart(...lastChartData);
+      }
     }
+    window.addEventListener('resize', resizeCanvas);
 
-    // Initialize
+    // Used to redraw chart on resize with the last-calculated values
+    let lastChartData = null;
+
+    // =========
+    // INITIALIZATION / EVENT HANDLERS
+    // =========
     function init() {
       calculateBtn.addEventListener('click', handleCalculate);
       clearBtn.addEventListener('click', handleClear);
+      // Enter key triggers calculation
       form.addEventListener('keydown', (e) => {
         if (e.key === 'Enter') {
           e.preventDefault();
           handleCalculate();
         }
       });
+      // Initial chart sizing
+      resizeCanvas();
     }
 
+    // =========
+    // VALIDATE INPUTS
+    // =========
     function validateInputs() {
       const fixedCosts = parseFloat(fixedCostsInput.value);
       const variableCost = parseFloat(variableCostInput.value);
@@ -781,96 +543,95 @@
         showToast('Please enter a valid fixed cost');
         return null;
       }
-
       if (isNaN(variableCost) || variableCost < 0) {
         showToast('Please enter a valid variable cost');
         return null;
       }
-
       if (isNaN(sellingPrice) || sellingPrice < 0) {
         showToast('Please enter a valid selling price');
         return null;
       }
 
       const contributionMargin = sellingPrice - variableCost;
-
       if (contributionMargin <= 0) {
         showToast('Selling price must be higher than variable cost per unit');
         return null;
       }
-
       return { fixedCosts, variableCost, sellingPrice, contributionMargin };
     }
 
+    // =========
+    // PRIMARY CALCULATION LOGIC
+    // =========
     function handleCalculate() {
       const inputs = validateInputs();
-      
-      if (!inputs) {
-        return;
-      }
-
+      if (!inputs) { return; }
       const { fixedCosts, variableCost, sellingPrice, contributionMargin } = inputs;
-
-      // Calculate break-even point
+      // Core break-even math
       const breakEvenUnits = fixedCosts / contributionMargin;
       const breakEvenRevenue = breakEvenUnits * sellingPrice;
-
-      // Display results
+      // Display text results
       breakEvenUnitsDiv.textContent = Math.ceil(breakEvenUnits) + ' units';
       breakEvenRevenueDiv.textContent = '₹' + breakEvenRevenue.toLocaleString('en-IN', { maximumFractionDigits: 0 });
       contributionMarginDiv.textContent = '₹' + contributionMargin.toLocaleString('en-IN', { maximumFractionDigits: 2 });
-
-      // Generate explanation
-      const explanation = `You need to sell <strong>${Math.ceil(breakEvenUnits)} units</strong> to cover all your costs. 
-      At this point, your total revenue will be <strong>₹${breakEvenRevenue.toLocaleString('en-IN', { maximumFractionDigits: 0 })}</strong>. 
-      Each unit contributes <strong>₹${contributionMargin.toLocaleString('en-IN', { maximumFractionDigits: 2 })}</strong> toward covering fixed costs. 
-      After reaching break‑even, every additional unit sold contributes ₹${contributionMargin.toLocaleString('en-IN', { maximumFractionDigits: 2 })} to your profit.`;
-
+      // Explanation block
+      const explanation = `
+        You need to sell <strong>${Math.ceil(breakEvenUnits)} units</strong> to cover all your costs.
+        At this point, your total revenue will be <strong>₹${breakEvenRevenue.toLocaleString('en-IN', { maximumFractionDigits: 0 })}</strong>.
+        Each unit contributes <strong>₹${contributionMargin.toLocaleString('en-IN', { maximumFractionDigits: 2 })}</strong> toward covering fixed costs.
+        After reaching break-even, every additional unit sold contributes ₹${contributionMargin.toLocaleString('en-IN', { maximumFractionDigits: 2 })} to your profit.`;
       explanationText.innerHTML = explanation;
-
-      // Formula detail
+      // Formula shown at the bottom
       const formulaCalc = `= ${fixedCosts.toLocaleString('en-IN')} ÷ (₹${sellingPrice} − ₹${variableCost}) = ${fixedCosts.toLocaleString('en-IN')} ÷ ₹${contributionMargin} = ${Math.ceil(breakEvenUnits)} units`;
       formulaDetail.textContent = formulaCalc;
-
+      // Show results section
       resultsDiv.classList.add('show');
       drawChart(fixedCosts, variableCost, sellingPrice, breakEvenUnits, breakEvenRevenue);
+      // Keep data for redraw
+      lastChartData = [fixedCosts, variableCost, sellingPrice, breakEvenUnits, breakEvenRevenue];
       showToast('Calculation complete!');
     }
 
+    // =========
+    // CLEAR FORM AND CHART
+    // =========
     function handleClear() {
       fixedCostsInput.value = '';
       variableCostInput.value = '';
       sellingPriceInput.value = '';
       resultsDiv.classList.remove('show');
       clearChart();
+      // Remove stored chart data so resize doesn't try to redraw
+      lastChartData = null;
       fixedCostsInput.focus();
     }
 
+    // =========
+    // SHOW TOAST NOTIFICATION
+    // =========
     function showToast(message) {
       toast.textContent = message;
       toast.classList.add('show');
-      setTimeout(() => {
-        toast.classList.remove('show');
-      }, 3000);
+      setTimeout(() => { toast.classList.remove('show'); }, 3000);
     }
 
-    // Simple bar chart with Canvas API (no external libraries)
+    // =========
+    // CHART DRAW LOGIC - Draws a bar chart using the Canvas API
+    // =========
     function drawChart(fixedCosts, variableCost, sellingPrice, breakEvenUnits, breakEvenRevenue) {
       if (!chartCtx) return;
-
+      // Compute values for bars
       const totalVariableCosts = variableCost * breakEvenUnits;
-
       const labels = ['Fixed costs', 'Variable costs', 'Revenue at break‑even'];
       const values = [fixedCosts, totalVariableCosts, breakEvenRevenue];
 
+      // Responsive width/height
       const width = chartCanvas.width;
       const height = chartCanvas.height;
-
-      const paddingLeft = 40;
-      const paddingRight = 20;
+      const paddingLeft = 40 * (width / 400); // scale padding with width
+      const paddingRight = 20 * (width / 400);
       const paddingTop = 20;
       const paddingBottom = 40;
-
       chartCtx.clearRect(0, 0, width, height);
 
       const maxValue = Math.max(...values) || 1;
@@ -878,54 +639,57 @@
       const chartHeight = height - paddingTop - paddingBottom;
       const barWidth = chartWidth / (values.length * 2);
 
-      // Axes
+      // Axes & baseline
       chartCtx.strokeStyle = '#adb5bd';
-      chartCtx.lineWidth = 1;
+      chartCtx.lineWidth = 2 * (width / 400);
       chartCtx.beginPath();
       chartCtx.moveTo(paddingLeft, paddingTop);
       chartCtx.lineTo(paddingLeft, paddingTop + chartHeight);
       chartCtx.lineTo(paddingLeft + chartWidth, paddingTop + chartHeight);
       chartCtx.stroke();
 
-      // Bars
+      // Bars (all responsive!)
       const colors = ['#495057', '#6c757d', '#3791db'];
       values.forEach((value, index) => {
         const barHeight = (value / maxValue) * chartHeight;
         const x = paddingLeft + (index * 2 + 0.5) * barWidth;
         const y = paddingTop + chartHeight - barHeight;
-
         chartCtx.fillStyle = colors[index];
         chartCtx.beginPath();
-        chartCtx.roundRect(x, y, barWidth, barHeight, 4);
+        chartCtx.roundRect(x, y, barWidth, barHeight, 4 * (width / 400));
         chartCtx.fill();
-
-        // Value labels
+        // Value label above bar
         chartCtx.fillStyle = '#333';
-        chartCtx.font = '11px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        chartCtx.font = `${11 * (width / 400)}px system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif`;
         chartCtx.textAlign = 'center';
         chartCtx.textBaseline = 'bottom';
         const valueLabel = '₹' + Math.round(value).toLocaleString('en-IN');
         chartCtx.fillText(valueLabel, x + barWidth / 2, y - 4);
       });
 
-      // Category labels
+      // Category labels under bars
       labels.forEach((label, index) => {
         const x = paddingLeft + (index * 2 + 0.5) * barWidth + barWidth / 2;
-        const y = paddingTop + chartHeight + 26;
+        const y = paddingTop + chartHeight + 26 * (height / 200);
         chartCtx.fillStyle = '#6c757d';
-        chartCtx.font = '11px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        chartCtx.font = `${11 * (width / 400)}px system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif`;
         chartCtx.textAlign = 'center';
         chartCtx.textBaseline = 'middle';
         chartCtx.fillText(label, x, y);
       });
     }
 
+    // =========
+    // CLEAR CHART AREA
+    // =========
     function clearChart() {
       if (!chartCtx) return;
       chartCtx.clearRect(0, 0, chartCanvas.width, chartCanvas.height);
     }
 
-    // Polyfill for roundRect if needed
+    // =========
+    // ROUNDRECT POLYFILL FOR OLDER BROWSERS
+    // =========
     if (CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.roundRect) {
       CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) {
         const radius = typeof r === 'number' ? { tl: r, tr: r, br: r, bl: r } : r;
@@ -944,7 +708,9 @@
       };
     }
 
-    // Start the app
+    // =========
+    // KICK OFF APP
+    // =========
     init();
   </script>
 </body>
